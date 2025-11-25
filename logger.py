@@ -36,34 +36,35 @@ LOG_FILE_NAME = 'silo_monitor.log'
 
 # --- LOGGING SETUP ---
 def setup_logging():
-    # Create LOG directory if it doesn't exist
+    #  Create  LOG folder if not exists
     if not os.path.exists(LOG_DIR):
         os.makedirs(LOG_DIR)
-        print(f"Directory '{LOG_DIR}' created.")
-
+     
+    
     log_path = os.path.join(LOG_DIR, LOG_FILE_NAME)
 
-    # Configure Rotating File Handler (Rotates every midnight, keeps 7 days)
+    # 2. rotation handler
     file_handler = TimedRotatingFileHandler(
         filename=log_path,
         when='midnight',
         interval=1,
-        backupCount=7, # Keeps only the last 7 files/days
+        backupCount=7,
         encoding='utf-8'
     )
     
-    # Log format
     formatter = logging.Formatter('%(asctime)s | %(levelname)s | %(message)s')
     file_handler.setFormatter(formatter)
     
-    # Console Handler 
     console_handler = logging.StreamHandler(sys.stdout)
     
-    # Root logger configuration
+    # Configurazione root logger
     logger = logging.getLogger()
     logger.setLevel(logging.INFO)
     logger.addHandler(file_handler)
     logger.addHandler(console_handler)
+
+    logging.getLogger("asyncua").setLevel(logging.WARNING)
+    # -----------------------------
 
     return log_path
 
