@@ -35,8 +35,8 @@ Before running the application, ensure the host machine meets the following requ
 
 1.  **Clone the repository:**
     ```bash
-    git clone [https://github.com/SinghProbjot/OPC-UA-Logger-To-SQL.git](https://github.com/SinghProbjot/OPC-UA-Logger-To-SQL.git)
-    cd industrial-silo-logger
+    git clone https://github.com/SinghProbjot/OPC-UA-Logger-To-SQL.git
+    cd OPC-UA-Logger-To-SQL
     ```
 
 2.  **Install dependencies:**
