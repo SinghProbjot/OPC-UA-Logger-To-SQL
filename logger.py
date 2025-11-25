@@ -9,6 +9,26 @@ from datetime import datetime
 from asyncua import Client
 from colorama import init, Fore, Style
 
+def print_banner():
+    # ASCII Art generata per "OPC SQL LOGGER"
+    banner = r"""
+      ___  ____   ____    ____   ___  _           
+     / _ \|  _ \ / ___|  / ___| / _ \| |          
+    | | | | |_) | |      \___ \| | | | |          
+    | |_| |  __/| |___    ___) | |_| | |___       
+     \___/|_|    \____|  |____/ \__\_\_____|      
+     _     ___   ____ ____ _____ ____             
+    | |   / _ \ / ___/ ___| ____|  _ \            
+    | |  | | | | |  | |  _|  _| | |_) |           
+    | |__| |_| | |__| |_| | |___|  _ <            
+    |_____\___/ \____\____|_____|_| \_\           
+    """
+    print(Fore.CYAN + Style.BRIGHT + banner + Style.RESET_ALL)
+    print(Fore.WHITE + "    Industrial Data Bridge | v1.0")
+    print(Fore.WHITE + "    Developed by " + Fore.YELLOW + "Singh Probjot" + Style.RESET_ALL)
+    print(Fore.WHITE + "    ------------------------------------------\n")
+
+
 # --- CONFIGURATION CONSTANTS ---
 CONFIG_FILE = 'config.json'
 LOG_DIR = 'LOG'
@@ -131,7 +151,14 @@ def save_to_db(db_config, data_list):
         logging.error(f"CRITICAL SQL ERROR: {ex}")
 
 async def main():
-    logging.info("--- START LOGGER V3 (Rolling Log Active) ---")
+
+    # --- Pulisce lo schermo (opzionale, funziona su Windows) ---
+    os.system('cls' if os.name == 'nt' else 'clear')
+    
+    # --- Mostra il banner ---
+    print_banner()
+
+    logging.info("--- START LOGGER ---")
     print(f"Logs saved in: {LOG_PATH}")
     print(f"{Fore.WHITE}{Style.BRIGHT}Press CTRL+C to stop the program.{Style.RESET_ALL}")
     
